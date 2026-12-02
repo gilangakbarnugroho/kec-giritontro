@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class FileAccessControl
+{
+    /**
+     * Handle an incoming request.
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $user = auth()->user();
+
+        // Check if user has file access permissions
+        if (! $user || ! in_array($user->role, ['admin', 'staff', 'department_head'], true)) {
+            abort(403, 'Akses ditolak. Anda tidak berhak membuka berkas ini.');
+        }
+
+        return $next($request);
+    }
+}

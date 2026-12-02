@@ -1,0 +1,277 @@
+<?php $__env->startSection('title', 'Detail Keluhan'); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="page-header-modern d-flex justify-content-between align-items-center">
+        <div>
+            <h2><i class="fas fa-exclamation-triangle me-2"></i>Detail Keluhan</h2>
+            <p>Informasi lengkap keluhan Anda</p>
+        </div>
+        <a href="<?php echo e(route('citizen.complaints.index')); ?>" class="btn-back">
+            <i class="fas fa-arrow-left"></i>Kembali
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <!-- Complaint Info Card -->
+            <div class="card-modern">
+                <div class="card-header-modern">
+                    <i class="fas fa-info-circle"></i>
+                    <h5>Informasi Keluhan</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Ticket Number Badge -->
+                    <div class="mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+                        <span class="badge" style="background: var(--warning); color: #111827; font-size: 0.9rem; padding: 0.5rem 1rem;">
+                            <i class="fas fa-ticket-alt me-2"></i><?php echo e($complaint->ticket_no); ?>
+
+                        </span>
+                    </div>
+                    
+                    <!-- Title & Description -->
+                    <h4 class="mb-3" style="font-weight: 700; color: var(--text);"><?php echo e($complaint->title); ?></h4>
+                    <p class="mb-4" style="color: var(--muted); line-height: 1.7;"><?php echo e($complaint->description); ?></p>
+                    
+                    <!-- Details Grid -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-tag me-2"></i>Kategori</label>
+                                <div class="detail-value"><?php echo e(ucfirst($complaint->category)); ?></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-flag me-2"></i>Prioritas</label>
+                                <div class="detail-value">
+                                    <span class="badge badge-priority-<?php echo e($complaint->priority); ?>">
+                                        <?php echo e(\App\Models\Report::priorityLabel($complaint->priority)); ?>
+
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <?php if($complaint->location): ?>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-map-marker-alt me-2"></i>Lokasi Kejadian</label>
+                                <div class="detail-value"><?php echo e($complaint->location); ?></div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-building me-2"></i>Departemen</label>
+                                <div class="detail-value"><?php echo e($complaint->department?->name ?? 'Belum ditentukan'); ?></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-clock me-2"></i>Diajukan</label>
+                                <div class="detail-value"><?php echo e($complaint->created_at->translatedFormat('d F Y, H:i')); ?></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-sync me-2"></i>Terakhir Update</label>
+                                <div class="detail-value"><?php echo e($complaint->updated_at->translatedFormat('d F Y, H:i')); ?></div>
+                            </div>
+                        </div>
+                        <?php if($complaint->assignedUser): ?>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-user-check me-2"></i>Ditugaskan ke</label>
+                                <div class="detail-value"><?php echo e($complaint->assignedUser->name); ?></div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="detail-label"><i class="fas fa-circle-notch me-2"></i>Status</label>
+                                <div class="detail-value">
+                                    <span class="badge badge-status-<?php echo e($complaint->status); ?>">
+                                        <?php echo e(\App\Models\Report::statusLabel($complaint->status)); ?>
+
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Investigation Notes -->
+            <?php if($complaint->investigation_notes): ?>
+            <div class="card mb-4">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="fas fa-search" style="color: var(--info);"></i>
+                    <h5 class="mb-0" style="font-weight: 600;">Catatan Investigasi</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-0" style="border-left: 4px solid var(--info);">
+                        <p class="mb-0"><?php echo e($complaint->investigation_notes); ?></p>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
+            
+            <!-- Resolution Notes -->
+            <?php if($complaint->resolution_notes): ?>
+            <div class="card mb-4">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <h5 class="mb-0" style="font-weight: 600;">Catatan Resolusi</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success mb-0" style="border-left: 4px solid var(--success);">
+                        <p class="mb-2"><?php echo e($complaint->resolution_notes); ?></p>
+                        <?php if($complaint->resolved_at): ?>
+                        <small class="text-muted">
+                            <i class="fas fa-calendar-check me-1"></i>
+                            Diselesaikan pada: <?php echo e($complaint->resolved_at->translatedFormat('d F Y, H:i')); ?>
+
+                        </small>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
+        </div>
+    
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Attachments -->
+            <?php if($complaint->attachments && is_array($complaint->attachments) && count($complaint->attachments) > 0): ?>
+            <div class="card mb-4">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="fas fa-paperclip" style="color: var(--primary);"></i>
+                    <h5 class="mb-0" style="font-weight: 600;">Lampiran</h5>
+                </div>
+                <div class="card-body">
+                    <div class="attachment-list">
+                        <?php $__currentLoopData = $complaint->attachments; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $file): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <div class="attachment-item">
+                            <div class="attachment-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="attachment-info">
+                                <div class="attachment-name"><?php echo e(basename($file)); ?></div>
+                                <small class="text-muted">File lampiran</small>
+                            </div>
+                            <a class="btn btn-sm btn-primary" href="<?php echo e(route('files.download', ['type' => 'complaint', 'id' => $complaint->id, 'filename' => basename($file)])); ?>" title="Download">
+                                <i class="fas fa-download"></i>
+                            </a>
+                        </div>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                    </div>
+                </div>
+            </div>
+            <?php endif; ?>
+            
+            <!-- Timeline -->
+            <div class="card mb-4">
+                <div class="card-header d-flex align-items-center gap-2">
+                    <i class="fas fa-history" style="color: var(--primary);"></i>
+                    <h5 class="mb-0" style="font-weight: 600;">Status Timeline</h5>
+                </div>
+                <div class="card-body">
+                    <div class="modern-timeline">
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="timeline-details">
+                                <h6>Keluhan Diajukan</h6>
+                                <small><?php echo e($complaint->created_at->translatedFormat('d F Y, H:i')); ?></small>
+                            </div>
+                        </div>
+                        
+                        <?php if($complaint->status == 'investigating'): ?>
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="timeline-details">
+                                <h6>Sedang Diselidiki</h6>
+                                <small><?php echo e($complaint->updated_at->translatedFormat('d F Y, H:i')); ?></small>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                        
+                        <?php if($complaint->status == 'resolved'): ?>
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="timeline-details">
+                                <h6>Keluhan Diselesaikan</h6>
+                                <small><?php echo e($complaint->resolved_at ? $complaint->resolved_at->translatedFormat('d F Y, H:i') : $complaint->updated_at->translatedFormat('d F Y, H:i')); ?></small>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        
+        <div class="card shadow">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Informasi Departemen</h6>
+            </div>
+            <div class="card-body">
+                <h6><?php echo e($complaint->department?->name ?? 'Belum ditentukan'); ?></h6>
+                <p class="text-muted"><?php echo e($complaint->department?->description ?: '—'); ?></p>
+                <p><strong>Kode:</strong> <?php echo e($complaint->department?->code ?: '—'); ?></p>
+                <p><strong>Email:</strong> <?php echo e($complaint->department?->email ?: '—'); ?></p>
+                <p><strong>Telepon:</strong> <?php echo e($complaint->department?->phone ?: '—'); ?></p>
+                <?php if($complaint->department?->address): ?>
+                <p><strong>Alamat:</strong> <?php echo e($complaint->department->address); ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e3e6f0;
+}
+
+.timeline-content {
+    padding-left: 20px;
+}
+
+.timeline-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.timeline-text {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+</style>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.dashboard', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?><?php /**PATH /Users/gilangakbarnugroho/Library/Mobile Documents/com~apple~CloudDocs/Documents/DEV/giritontro-laporan/resources/views/citizen/complaints/show.blade.php ENDPATH**/ ?>
